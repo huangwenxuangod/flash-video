@@ -1,11 +1,11 @@
 import whisper
-import os
-from typing import List, Dict
+from opencc import OpenCC
 
 class SubtitleGenerator:
     def __init__(self, model_size: str = "base"):
         self.model_size = model_size
         self.model = None
+        self.converter = OpenCC("t2s")
 
     def load_model(self):
         if self.model is None:
@@ -28,7 +28,7 @@ class SubtitleGenerator:
             for i, segment in enumerate(segments, start=1):
                 start = self._format_timestamp(segment["start"])
                 end = self._format_timestamp(segment["end"])
-                text = segment["text"].strip()
+                text = self.converter.convert(segment["text"].strip())
                 
                 f.write(f"{i}\n")
                 f.write(f"{start} --> {end}\n")
