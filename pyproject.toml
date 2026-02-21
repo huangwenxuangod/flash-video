@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flash-video"
+version = "0.1.0"
+description = "AI配音字幕视频生成工具"
+requires-python = ">=3.8"
+dependencies = [
+    "edge-tts>=6.1.9",
+    "openai-whisper>=20231117",
+    "ffmpeg-python>=0.2.0",
+    "flask>=2.3.0",
+    "torch"
+]
+
+[project.scripts]
+flash-video = "flash_video.web.main:main"
